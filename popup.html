@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">CloudCapture</h1>
+      <p class="subtitle">HQ Page Screenshots</p>
+    </header>
+
+    <div id="state-idle" class="state">
+      <button id="btn-capture" class="btn btn-primary">Capture Page</button>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-hide-fixed">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Hide sticky headers</span>
+      </label>
+    </div>
+
+    <div id="state-capturing" class="state hidden">
+      <div class="progress-container">
+        <div class="spinner"></div>
+        <p id="progress-text" class="progress-text">Preparing...</p>
+      </div>
+    </div>
+
+    <div id="state-done" class="state hidden">
+      <div id="copy-buttons" class="copy-buttons"></div>
+      <button id="btn-download-zip" class="btn btn-secondary btn-full">Download ZIP</button>
+      <p class="hint">Click a thumbnail to copy it</p>
+      <div id="thumbnail-grid" class="thumbnail-grid"></div>
+      <button id="btn-new-capture" class="btn btn-ghost">New Capture</button>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
